@@ -38,6 +38,8 @@ class Player:
         self.score = 0
         self.type = PlayerType.NONE
         self.pod = 0 # probability of detection
+        self.vote = None
+        self.votes_against = 0
 
     def get_skill(self):
         return self.skill.sample()
@@ -53,15 +55,27 @@ class Player:
     
     def get_pod(self):
         return self.pod
+    
+    def get_vote(self):
+        return self.vote
+    
+    def get_votes_against(self):
+        return self.votes_against
 
     def add_score(self, score):
         self.score += score
+    
+    def add_vote_against(self):
+        self.votes_against += 1
     
     def set_type(self, player_type):
         self.type = player_type
     
     def set_pod(self, pod):
         self.pod = pod
+
+    def set_vote(self, player):
+        self.vote = player
     
     def reset_score(self):
         self.score = 0
@@ -71,6 +85,9 @@ class Player:
 
     def reset_pod(self):
         self.pod = 0
+    
+    def reset_vote(self):
+        self.vote = None
 
 class SmartPlayer(Player):
     pass # TODO: implement smart players to better analyse the game
